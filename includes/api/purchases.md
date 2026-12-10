@@ -239,7 +239,8 @@ HOST: https://web.zaico.co.jp/
     * memo : 入庫メモ
     * created_at : 入庫データ作成日
     * updated_at : 入庫データ更新日
-    * deliveries : 入庫データに登録している在庫データ一覧
+    * purchase_items : 入庫データに登録している在庫データ一覧
+        * id : 明細ID（入庫物品データID）。入庫データ更新の purchase_items[].id に指定できます
         * inventory_id : 在庫データID
         * title : 物品名
         * quantity : 入庫数量
@@ -284,6 +285,7 @@ HOST: https://web.zaico.co.jp/
         + updated_at: `2019-12-27T09:38:19+09:00`
         + purchase_items (array[object], fixed-type)
             + (object)
+                + id: 1 (number) - 明細ID（入庫物品データID）
                 + inventory_id: 1 (number) - 在庫データID
                 + title: 掃除機 (string) - 物品名
                 + quantity: 3 (string) - 入庫数量
@@ -293,6 +295,7 @@ HOST: https://web.zaico.co.jp/
                 + purchase_date: null (string) - 入庫日
                 + estimated_purchase_date: `2020-01-01` (string) - 入庫予定日
             + (object)
+                + id: 2 (number) - 明細ID（入庫物品データID）
                 + inventory_id: 1 (number) - 在庫データID
                 + title: 掃除機 (string) - 物品名
                 + quantity: 3 (string) - 入庫数量
@@ -302,6 +305,7 @@ HOST: https://web.zaico.co.jp/
                 + purchase_date: null (string) - 入庫日
                 + estimated_purchase_date: `2020-01-01` (string) - 入庫予定日
             + (object)
+                + id: 3 (number) - 明細ID（入庫物品データID）
                 + inventory_id: 2 (number) - 在庫データID
                 + title: ビール (string) - 物品名
                 + quantity: 12 (string) - 入庫数量
@@ -329,6 +333,8 @@ HOST: https://web.zaico.co.jp/
     * memo : 入庫メモ
     * purchase_items : 対象となる在庫データの配列
         * 以下のパラメータを含むオブジェクトを配列の要素とします
+            * id : 明細ID（入庫物品データID）
+                * 明細IDは対象の明細を特定するために指定するため、これを更新することはできません
             * inventory_id : 在庫データID
                 * 在庫データIDは対象の物品を特定するために指定するため、これを更新することはできません
             * quantity : 入庫数量
@@ -345,6 +351,16 @@ HOST: https://web.zaico.co.jp/
                     * purchase_dateは不要
             * estimated_purchase_date : 入庫予定日
             * etc : 摘要・備考
+        * 更新する明細は id（明細ID）か inventory_id（在庫データID）のどちらかで指定します
+            * id を指定すると、その明細を更新します
+            * inventory_id だけを指定すると、その在庫データの明細のうち先頭の 1 件を更新します
+            * 同じ物品の明細が複数ある入庫データで 2 件目以降を更新するときは、id を指定してください
+            * 明細IDは、入庫データ個別取得・入庫データ一覧取得・入庫物品データ一覧取得のレスポンスの id、または画面の入庫詳細ページ・エクスポートの「明細ID」列（表示項目設定で表示にしたとき）で確認できます
+        * 次の場合は 400 エラーを返し、送った明細を 1 件も更新しません
+            * id がその入庫データに存在しない（別の入庫データの明細・削除済みの明細・存在しない明細ID）
+                * メッセージ : 該当の入庫に存在しない明細です
+            * id と inventory_id の両方を指定し、それぞれ別の明細を指している
+                * メッセージ : 指定された明細IDと入庫ID + 在庫IDで、それぞれ指している明細が異なります。どちらか片方だけ指定するか、両方同じ明細を指すように値を修正してください
 
 + Parameters
     + id: 1 (number) - 入庫データのID
@@ -361,7 +377,8 @@ HOST: https://web.zaico.co.jp/
         + memo: 入庫メモ (string, optional) - 入庫メモ（最大250文字）
         + purchase_items (array[object], fixed-type, required) - 入庫物品データ
             + (object)
-                + inventory_id: 1 (number, required) - 在庫データID
+                + id: 1 (number, optional) - 明細ID（id か inventory_id のどちらかを指定）
+                + inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）
                 + quantity: 3 (number, required) - 入庫数量（整数部11桁、小数部4桁）
                 + unit_price: 100 (number, optional) - 仕入単価（整数部11桁、小数部4桁）
                 + status: purchased (string, required) - 状態（purchased/ordered/not_ordered）
@@ -375,6 +392,12 @@ HOST: https://web.zaico.co.jp/
         + status: success (string) - 状態
         + message: Data was successfully created. (string) - メッセージ
         + data_id: 12345 (number) - 作成した入庫データID
+
++ Response 400 (application/json)
+    + Attributes
+        + code: 400 (number) - ステータスコード
+        + status: error (string) - 状態
+        + message: 該当の入庫に存在しない明細です (string) - メッセージ
 
 + Response 422 (application/json)
     + Attributes
@@ -574,6 +597,7 @@ HOST: https://web.zaico.co.jp/
 * ページ情報はHTTPヘッダ"Link"に最初のページ、前のページ、次のページ、最後のページそれぞれ,(カンマ)で区切られ返されます。最初のページでは「前のページ」、最後のページでは「次のページ」項目は表示されません
 * Link, Total-Countヘッダは入庫物品一覧でのみ返されます
 * 各入庫物品データの項目について以下のようになります
+    * id: 明細ID（入庫物品データID）。入庫データ更新の purchase_items[].id に指定できます
     * purchase_id: 入庫データID,
     * inventory_id: 在庫データID,
     * title: 物品名,
@@ -616,6 +640,7 @@ HOST: https://web.zaico.co.jp/
 + Response 200 (application/json)
     + Attributes (array[object], fixed-type)
         + (object)
+            + id: 1 (number) - 明細ID（入庫物品データID）
             + purchase_id: 10 (number) - 入庫データID
             + inventory_id: 1 (number) - 在庫データID
             + title: 掃除機 (string) - 物品名
@@ -629,6 +654,7 @@ HOST: https://web.zaico.co.jp/
             + created_at: `2023-11-16 11:27:24` (string) - 作成日時
             + updated_at: `2023-11-16 11:27:24` (string) - 更新日時
         + (object)
+            + id: 2 (number) - 明細ID（入庫物品データID）
             + purchase_id: 10 (number) - 入庫データID
             + inventory_id: 2 (number) - 在庫データID
             + title: りんご (string) - 物品名
