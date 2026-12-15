@@ -35,7 +35,7 @@ zaico API v1 は今後、大きな機能追加・メンテナンスを予定し�
 公開API v2 ドキュメントは<a href="https://public-docs.zaico.co.jp/public-api-v2-doc/openapi.html">こちら</a>をご覧ください。
 </div>
 
-2026年6月15日更新
+2026年12月10日更新
 
 <!-- include(includes/authorization.md) -->
 

@@ -29,7 +29,7 @@ zaico API v1 は今後、大きな機能追加・メンテナンスを予定し�
 新規ご利用の際は<strong>公開API v2</strong>のご利用をご検討ください。<br>
 公開API v2 ドキュメントは<a href="https://public-docs.zaico.co.jp/public-api-v2-doc/openapi.html">こちら</a>をご覧ください。
 </div>
-<p>2026年6月15日更新</p>
+<p>2026年12月10日更新</p>
 <section id="認証" class="resource-group"><h2 class="group-heading">認証 <a href="#認証" class="permalink">&para;</a></h2><h2 id="header-認証について">認証について <a class="permalink" href="#header-認証について" aria-hidden="true">¶</a></h2>
 <h3 id="header-get">GET <a class="permalink" href="#header-get" aria-hidden="true">¶</a></h3>
 <h4 id="header-概要">概要 <a class="permalink" href="#header-概要" aria-hidden="true">¶</a></h4>
@@ -2503,6 +2503,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <li>updated_at : 出庫データ更新日</li>
 <li>deliveries : 出庫データに登録している在庫データ一覧
 <ul>
+<li>id : 明細ID（出庫物品データID）。出庫データ更新の deliveries[].id に指定できます</li>
 <li>inventory_id : 在庫データID</li>
 <li>title : 物品名</li>
 <li>quantity : 出庫数量</li>
@@ -2572,6 +2573,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
   "<span class="hljs-attribute">updated_at</span>": <span class="hljs-value"><span class="hljs-string">"2018-03-27T09:38:19+09:00"</span></span>,
   "<span class="hljs-attribute">deliveries</span>": <span class="hljs-value">[
     {
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
       "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
       "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"掃除機"</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-string">"3"</span></span>,
@@ -2583,6 +2585,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
       "<span class="hljs-attribute">etc</span>": <span class="hljs-value"><span class="hljs-string">"白色"</span>
     </span>},
     {
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
       "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
       "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"テレビ"</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-string">"3"</span></span>,
@@ -2657,6 +2660,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
         {
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
           "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+              "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+              "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（出庫物品データID）"</span>
+            </span>}</span>,
             "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
               "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span>
             </span>}</span>,
@@ -2697,6 +2704,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
         {
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
           "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+              "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+              "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（出庫物品データID）"</span>
+            </span>}</span>,
             "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
               "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span>
             </span>}</span>,
@@ -2845,6 +2856,11 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <ul>
 <li>以下のパラメータを含むオブジェクトを配列の要素とします
 <ul>
+<li>id : 明細ID（出庫物品データID）
+<ul>
+<li>明細IDは対象の明細を特定するために指定するため、これを更新することはできません</li>
+</ul>
+</li>
 <li>inventory_id : 在庫データID
 <ul>
 <li>在庫データIDは対象の物品を特定するために指定するため、これを更新することはできません</li>
@@ -2876,6 +2892,28 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 </li>
 <li>estimated_delivery_date : 出庫予定日</li>
 <li>etc : 摘要・備考</li>
+</ul>
+</li>
+<li>更新する明細は id（明細ID）か inventory_id（在庫データID）のどちらかで指定します
+<ul>
+<li>id を指定すると、その明細を更新します</li>
+<li>inventory_id だけを指定すると、その在庫データの明細のうち先頭の 1 件を更新します</li>
+<li>同じ物品の明細が複数ある出庫データで 2 件目以降を更新するときは、id を指定してください</li>
+<li>明細IDは、出庫データ個別取得・出庫データ一覧取得のレスポンスの id、または画面の出庫詳細ページ・エクスポートの「明細ID」列（表示項目設定で表示にしたとき）で確認できます</li>
+</ul>
+</li>
+<li>次の場合は 400 エラーを返し、送った明細を 1 件も更新しません
+<ul>
+<li>id がその出庫データに存在しない（別の出庫データの明細・削除済みの明細・存在しない明細ID）
+<ul>
+<li>メッセージ : 該当の出庫に存在しない明細です</li>
+</ul>
+</li>
+<li>id と inventory_id の両方を指定し、それぞれ別の明細を指している
+<ul>
+<li>メッセージ : 指定された明細IDと出庫ID + 在庫IDで、それぞれ指している明細が異なります。どちらか片方だけ指定するか、両方同じ明細を指すように値を修正してください</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -2924,7 +2962,8 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
   "<span class="hljs-attribute">note</span>": <span class="hljs-value"><span class="hljs-string">"納品書備考"</span></span>,
   "<span class="hljs-attribute">deliveries</span>": <span class="hljs-value">[
     {
-      "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
+      "<span class="hljs-attribute">inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）</span>": <span class="hljs-value"><span class="hljs-string">""</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-number">3</span></span>,
       "<span class="hljs-attribute">unit_price</span>": <span class="hljs-value"><span class="hljs-number">100</span></span>,
       "<span class="hljs-attribute">status</span>": <span class="hljs-value"><span class="hljs-string">"completed_delivery"</span></span>,
@@ -2973,9 +3012,12 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
       "<span class="hljs-attribute">items</span>": <span class="hljs-value">{
         "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
         "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
-          "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
+          "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
             "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
-            "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"在庫データID"</span>
+            "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（id か inventory_id のどちらかを指定）"</span>
+          </span>}</span>,
+          "<span class="hljs-attribute">inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span>
           </span>}</span>,
           "<span class="hljs-attribute">quantity</span>": <span class="hljs-value">{
             "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
@@ -3006,7 +3048,6 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
           </span>}
         </span>}</span>,
         "<span class="hljs-attribute">required</span>": <span class="hljs-value">[
-          <span class="hljs-string">"inventory_id"</span>,
           <span class="hljs-string">"quantity"</span>,
           <span class="hljs-string">"status"</span>
         ]
@@ -3098,6 +3139,27 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
     "<span class="hljs-attribute">data_id</span>": <span class="hljs-value">{
       "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
       "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"作成した出庫データID"</span>
+    </span>}
+  </span>}
+</span>}</code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>400</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>{
+  "<span class="hljs-attribute">code</span>": <span class="hljs-value"><span class="hljs-number">400</span></span>,
+  "<span class="hljs-attribute">status</span>": <span class="hljs-value"><span class="hljs-string">"error"</span></span>,
+  "<span class="hljs-attribute">message</span>": <span class="hljs-value"><span class="hljs-string">"該当の出庫に存在しない明細です"</span>
+</span>}</code></pre><div style="height: 1px;"></div><h5>Schema</h5><pre><code>{
+  "<span class="hljs-attribute">$schema</span>": <span class="hljs-value"><span class="hljs-string">"http://json-schema.org/draft-04/schema#"</span></span>,
+  "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
+  "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+    "<span class="hljs-attribute">code</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"ステータスコード"</span>
+    </span>}</span>,
+    "<span class="hljs-attribute">status</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"状態"</span>
+    </span>}</span>,
+    "<span class="hljs-attribute">message</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"メッセージ"</span>
     </span>}
   </span>}
 </span>}</code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>422</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>{
@@ -3905,8 +3967,9 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <li>memo : 入庫メモ</li>
 <li>created_at : 入庫データ作成日</li>
 <li>updated_at : 入庫データ更新日</li>
-<li>deliveries : 入庫データに登録している在庫データ一覧
+<li>purchase_items : 入庫データに登録している在庫データ一覧
 <ul>
+<li>id : 明細ID（入庫物品データID）。入庫データ更新の purchase_items[].id に指定できます</li>
 <li>inventory_id : 在庫データID</li>
 <li>title : 物品名</li>
 <li>quantity : 入庫数量</li>
@@ -3952,6 +4015,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
   "<span class="hljs-attribute">updated_at</span>": <span class="hljs-value"><span class="hljs-string">"2019-12-27T09:38:19+09:00"</span></span>,
   "<span class="hljs-attribute">purchase_items</span>": <span class="hljs-value">[
     {
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
       "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
       "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"掃除機"</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-string">"3"</span></span>,
@@ -3962,6 +4026,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
       "<span class="hljs-attribute">estimated_purchase_date</span>": <span class="hljs-value"><span class="hljs-string">"2020-01-01"</span>
     </span>},
     {
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
       "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
       "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"掃除機"</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-string">"3"</span></span>,
@@ -3972,6 +4037,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
       "<span class="hljs-attribute">estimated_purchase_date</span>": <span class="hljs-value"><span class="hljs-string">"2020-01-01"</span>
     </span>},
     {
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">3</span></span>,
       "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
       "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"ビール"</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-string">"12"</span></span>,
@@ -4034,6 +4100,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
         {
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
           "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+              "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+              "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（入庫物品データID）"</span>
+            </span>}</span>,
             "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
               "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
               "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"在庫データID"</span>
@@ -4071,6 +4141,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
         {
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
           "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+              "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+              "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（入庫物品データID）"</span>
+            </span>}</span>,
             "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
               "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
               "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"在庫データID"</span>
@@ -4108,6 +4182,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
         {
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
           "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+              "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+              "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（入庫物品データID）"</span>
+            </span>}</span>,
             "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
               "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
               "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"在庫データID"</span>
@@ -4189,6 +4267,11 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <ul>
 <li>以下のパラメータを含むオブジェクトを配列の要素とします
 <ul>
+<li>id : 明細ID（入庫物品データID）
+<ul>
+<li>明細IDは対象の明細を特定するために指定するため、これを更新することはできません</li>
+</ul>
+</li>
 <li>inventory_id : 在庫データID
 <ul>
 <li>在庫データIDは対象の物品を特定するために指定するため、これを更新することはできません</li>
@@ -4222,6 +4305,28 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <li>etc : 摘要・備考</li>
 </ul>
 </li>
+<li>更新する明細は id（明細ID）か inventory_id（在庫データID）のどちらかで指定します
+<ul>
+<li>id を指定すると、その明細を更新します</li>
+<li>inventory_id だけを指定すると、その在庫データの明細のうち先頭の 1 件を更新します</li>
+<li>同じ物品の明細が複数ある入庫データで 2 件目以降を更新するときは、id を指定してください</li>
+<li>明細IDは、入庫データ個別取得・入庫データ一覧取得・入庫物品データ一覧取得のレスポンスの id、または画面の入庫詳細ページ・エクスポートの「明細ID」列（表示項目設定で表示にしたとき）で確認できます</li>
+</ul>
+</li>
+<li>次の場合は 400 エラーを返し、送った明細を 1 件も更新しません
+<ul>
+<li>id がその入庫データに存在しない（別の入庫データの明細・削除済みの明細・存在しない明細ID）
+<ul>
+<li>メッセージ : 該当の入庫に存在しない明細です</li>
+</ul>
+</li>
+<li>id と inventory_id の両方を指定し、それぞれ別の明細を指している
+<ul>
+<li>メッセージ : 指定された明細IDと入庫ID + 在庫IDで、それぞれ指している明細が異なります。どちらか片方だけ指定するか、両方同じ明細を指すように値を修正してください</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -4234,7 +4339,8 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
   "<span class="hljs-attribute">memo</span>": <span class="hljs-value"><span class="hljs-string">"入庫メモ"</span></span>,
   "<span class="hljs-attribute">purchase_items</span>": <span class="hljs-value">[
     {
-      "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
+      "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
+      "<span class="hljs-attribute">inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）</span>": <span class="hljs-value"><span class="hljs-string">""</span></span>,
       "<span class="hljs-attribute">quantity</span>": <span class="hljs-value"><span class="hljs-number">3</span></span>,
       "<span class="hljs-attribute">unit_price</span>": <span class="hljs-value"><span class="hljs-number">100</span></span>,
       "<span class="hljs-attribute">status</span>": <span class="hljs-value"><span class="hljs-string">"purchased"</span></span>,
@@ -4264,9 +4370,12 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
       "<span class="hljs-attribute">items</span>": <span class="hljs-value">{
         "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
         "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
-          "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value">{
+          "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
             "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
-            "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"在庫データID"</span>
+            "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（id か inventory_id のどちらかを指定）"</span>
+          </span>}</span>,
+          "<span class="hljs-attribute">inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）</span>": <span class="hljs-value">{
+            "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span>
           </span>}</span>,
           "<span class="hljs-attribute">quantity</span>": <span class="hljs-value">{
             "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
@@ -4297,7 +4406,6 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
           </span>}
         </span>}</span>,
         "<span class="hljs-attribute">required</span>": <span class="hljs-value">[
-          <span class="hljs-string">"inventory_id"</span>,
           <span class="hljs-string">"quantity"</span>,
           <span class="hljs-string">"status"</span>
         ]
@@ -4332,6 +4440,27 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
     "<span class="hljs-attribute">data_id</span>": <span class="hljs-value">{
       "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
       "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"作成した入庫データID"</span>
+    </span>}
+  </span>}
+</span>}</code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>400</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>{
+  "<span class="hljs-attribute">code</span>": <span class="hljs-value"><span class="hljs-number">400</span></span>,
+  "<span class="hljs-attribute">status</span>": <span class="hljs-value"><span class="hljs-string">"error"</span></span>,
+  "<span class="hljs-attribute">message</span>": <span class="hljs-value"><span class="hljs-string">"該当の入庫に存在しない明細です"</span>
+</span>}</code></pre><div style="height: 1px;"></div><h5>Schema</h5><pre><code>{
+  "<span class="hljs-attribute">$schema</span>": <span class="hljs-value"><span class="hljs-string">"http://json-schema.org/draft-04/schema#"</span></span>,
+  "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
+  "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+    "<span class="hljs-attribute">code</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"ステータスコード"</span>
+    </span>}</span>,
+    "<span class="hljs-attribute">status</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"状態"</span>
+    </span>}</span>,
+    "<span class="hljs-attribute">message</span>": <span class="hljs-value">{
+      "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"string"</span></span>,
+      "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"メッセージ"</span>
     </span>}
   </span>}
 </span>}</code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>422</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>{
@@ -4435,6 +4564,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 <li>
 <p>各入庫物品データの項目について以下のようになります</p>
 <ul>
+<li>id: 明細ID（入庫物品データID）。入庫データ更新の purchase_items[].id に指定できます</li>
 <li>purchase_id: 入庫データID,</li>
 <li>inventory_id: 在庫データID,</li>
 <li>title: 物品名,</li>
@@ -4491,6 +4621,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
 </dd><dt>page</dt><dd><code>number</code>&nbsp;<span>(optional)</span>&nbsp;<span class="text-muted example"><strong>Example:&nbsp;</strong><span>1</span></span><p>ページ番号</p>
 </dd></dl></div><div class="title"><strong>Request</strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Authorization</span>: <span class="hljs-string">Bearer YOUR_TOKEN</span><br><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>200</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">application/json</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>[
   {
+    "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
     "<span class="hljs-attribute">purchase_id</span>": <span class="hljs-value"><span class="hljs-number">10</span></span>,
     "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">1</span></span>,
     "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"掃除機"</span></span>,
@@ -4505,6 +4636,7 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
     "<span class="hljs-attribute">updated_at</span>": <span class="hljs-value"><span class="hljs-string">"2023-11-16 11:27:24"</span>
   </span>},
   {
+    "<span class="hljs-attribute">id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
     "<span class="hljs-attribute">purchase_id</span>": <span class="hljs-value"><span class="hljs-number">10</span></span>,
     "<span class="hljs-attribute">inventory_id</span>": <span class="hljs-value"><span class="hljs-number">2</span></span>,
     "<span class="hljs-attribute">title</span>": <span class="hljs-value"><span class="hljs-string">"りんご"</span></span>,
@@ -4545,6 +4677,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
     {
       "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
       "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+        "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+          "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+          "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（入庫物品データID）"</span>
+        </span>}</span>,
         "<span class="hljs-attribute">purchase_id</span>": <span class="hljs-value">{
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
           "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"入庫データID"</span>
@@ -4601,6 +4737,10 @@ https://web.zaico.co.jp/api/v1/inventories/?title=在庫データ&amp;category=�
     {
       "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"object"</span></span>,
       "<span class="hljs-attribute">properties</span>": <span class="hljs-value">{
+        "<span class="hljs-attribute">id</span>": <span class="hljs-value">{
+          "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
+          "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"明細ID（入庫物品データID）"</span>
+        </span>}</span>,
         "<span class="hljs-attribute">purchase_id</span>": <span class="hljs-value">{
           "<span class="hljs-attribute">type</span>": <span class="hljs-value"><span class="hljs-string">"number"</span></span>,
           "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"入庫データID"</span>
@@ -5736,7 +5876,7 @@ https://web.zaico.co.jp/api/v1/inventory_group_items/?group_value=SKU-1&amp;titl
       "<span class="hljs-attribute">description</span>": <span class="hljs-value"><span class="hljs-string">"エラー内容"</span>
     </span>}
   </span>}
-</span>}</code></pre><div style="height: 1px;"></div></div></div></div></div></section></div></div></div><p style="text-align: center;" class="text-muted">Generated by&nbsp;<a href="https://github.com/danielgtaylor/aglio" class="aglio">aglio</a>&nbsp;on 15 Jun 2026</p><script>/* eslint-env browser */
+</span>}</code></pre><div style="height: 1px;"></div></div></div></div></div></section></div></div></div><p style="text-align: center;" class="text-muted">Generated by&nbsp;<a href="https://github.com/danielgtaylor/aglio" class="aglio">aglio</a>&nbsp;on 10 Dec 2026</p><script>/* eslint-env browser */
 /* eslint quotes: [2, "single"] */
 'use strict';
 

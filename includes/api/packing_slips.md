@@ -269,6 +269,7 @@
     * created_at : 出庫データ作成日
     * updated_at : 出庫データ更新日
     * deliveries : 出庫データに登録している在庫データ一覧
+        * id : 明細ID（出庫物品データID）。出庫データ更新の deliveries[].id に指定できます
         * inventory_id : 在庫データID
         * title : 物品名
         * quantity : 出庫数量
@@ -331,6 +332,7 @@
         + updated_at: `2018-03-27T09:38:19+09:00`
         + deliveries (array[object], fixed-type)
             + (object)
+                + id: 1 (number) - 明細ID（出庫物品データID）
                 + inventory_id: 1 (number)
                 + title: 掃除機 (string) - 物品名
                 + quantity: 3 (string) - 出庫数量
@@ -341,6 +343,7 @@
                 + estimated_delivery_date (string, optional, nullable)
                 + etc: 白色 (string) - 摘要・備考
             + (object)
+                + id: 2 (number) - 明細ID（出庫物品データID）
                 + inventory_id: 2 (number)
                 + title: テレビ (string) - 物品名
                 + quantity: 3 (string) - 出庫数量
@@ -365,6 +368,8 @@
     * note: 納品書備考
     * deliveries : 対象となる在庫データの配列
         * 以下のパラメータを含むオブジェクトを配列の要素とします
+            * id : 明細ID（出庫物品データID）
+                * 明細IDは対象の明細を特定するために指定するため、これを更新することはできません
             * inventory_id : 在庫データID
                 * 在庫データIDは対象の物品を特定するために指定するため、これを更新することはできません
             * quantity : 出庫数量
@@ -381,6 +386,16 @@
                     * delivery_dateは不要
             * estimated_delivery_date : 出庫予定日
             * etc : 摘要・備考
+        * 更新する明細は id（明細ID）か inventory_id（在庫データID）のどちらかで指定します
+            * id を指定すると、その明細を更新します
+            * inventory_id だけを指定すると、その在庫データの明細のうち先頭の 1 件を更新します
+            * 同じ物品の明細が複数ある出庫データで 2 件目以降を更新するときは、id を指定してください
+            * 明細IDは、出庫データ個別取得・出庫データ一覧取得のレスポンスの id、または画面の出庫詳細ページ・エクスポートの「明細ID」列（表示項目設定で表示にしたとき）で確認できます
+        * 次の場合は 400 エラーを返し、送った明細を 1 件も更新しません
+            * id がその出庫データに存在しない（別の出庫データの明細・削除済みの明細・存在しない明細ID）
+                * メッセージ : 該当の出庫に存在しない明細です
+            * id と inventory_id の両方を指定し、それぞれ別の明細を指している
+                * メッセージ : 指定された明細IDと出庫ID + 在庫IDで、それぞれ指している明細が異なります。どちらか片方だけ指定するか、両方同じ明細を指すように値を修正してください
     * shipping_instruction : 発送情報（フルプランのみ設定できます）
         * to_name : 宛名
         * to_name_postfix : 敬称
@@ -416,7 +431,8 @@
         + note: `納品書備考` (string, optional) - 納品書備考（最大250文字）
         + deliveries (array[object], fixed-type, required) - 出庫物品データ
             + (object)
-                + inventory_id: 1 (number, required) - 在庫データID
+                + id: 1 (number, optional) - 明細ID（id か inventory_id のどちらかを指定）
+                + inventory_id: 1 (number, optional) - 在庫データID（id か inventory_id のどちらかを指定）
                 + quantity: 3 (number, required) - 出庫数量（整数部11桁、小数部4桁）
                 + unit_price: 100 (number, optional) - 納品単価（整数部11桁、小数部4桁）
                 + status: completed_delivery (string, required) - 状態（completed_delivery/before_delivery）
@@ -431,6 +447,12 @@
         + status: success (string) - 状態
         + message: Data was successfully created. (string) - メッセージ
         + data_id: 12345 (number) - 作成した出庫データID
+
++ Response 400 (application/json)
+    + Attributes
+        + code: 400 (number) - ステータスコード
+        + status: error (string) - 状態
+        + message: 該当の出庫に存在しない明細です (string) - メッセージ
 
 + Response 422 (application/json)
     + Attributes
